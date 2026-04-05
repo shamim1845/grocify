@@ -9,9 +9,9 @@ import { useAuth } from "@clerk/expo";
 
 export default function TabLayout() {
   const colorScheme = useColorScheme();
-
-  // Redirect to the sign-in page if the user is not signed in
   const { isSignedIn, isLoaded } = useAuth({ treatPendingAsSignedOut: false });
+
+  console.log("Tabs LayOut : ", { isSignedIn, isLoaded });
 
   if (!isLoaded) {
     return null;
@@ -52,10 +52,14 @@ export default function TabLayout() {
         options={{
           title: "Profile",
           tabBarIcon: ({ color }) => (
-            <IconSymbol size={28} name="paperplane.fill" color={color} />
+            <IconSymbol size={28} name="person" color={color} />
           ),
         }}
       />
+
+      {/* Modal lives inside (tabs) for auth protection but must NOT appear
+          as a tab. href: null removes it from the tab bar entirely. */}
+      <Tabs.Screen name="modal" options={{ href: null }} />
     </Tabs>
   );
 }

@@ -1,17 +1,18 @@
-import { useAuth } from "@clerk/expo";
 import { AuthView } from "@clerk/expo/native";
-import { useRouter } from "expo-router";
-import { useEffect } from "react";
+import { useFocusEffect } from "expo-router";
+import { useCallback } from "react";
+import { BackHandler } from "react-native";
 
 export default function SignInScreen() {
-  const { isSignedIn } = useAuth({ treatPendingAsSignedOut: false });
-  const router = useRouter();
+  // Block the Android back button on the sign-in screen.
+  // This prevents navigating back to stale UserProfileView sub-screens
+  // (e.g. Support, Security) that remain in the back-stack after sign-out.
+  useFocusEffect(
+    useCallback(() => {
+      const sub = BackHandler.addEventListener("hardwareBackPress", () => true);
+      return () => sub.remove();
+    }, []),
+  );
 
-  useEffect(() => {
-    if (isSignedIn) {
-      router.replace("/");
-    }
-  }, [isSignedIn]);
-
-  return <AuthView mode="signInOrUp" />;
+  return <AuthView mode="signIn" isDismissable />;
 }

@@ -4,6 +4,8 @@ import { Redirect, Stack } from "expo-router";
 export default function AuthRoutesLayout() {
   const { isSignedIn, isLoaded } = useAuth({ treatPendingAsSignedOut: false });
 
+  console.log("Auth Routes LayOut : ", { isSignedIn, isLoaded });
+
   if (!isLoaded) {
     return null;
   }
